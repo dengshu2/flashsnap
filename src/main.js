@@ -1189,17 +1189,6 @@ function forceScrollTop() {
   if (document.documentElement) document.documentElement.scrollTop = 0;
 }
 
-function initAnalytics() {
-  const websiteId = import.meta.env.VITE_UMAMI_WEBSITE_ID;
-  if (!websiteId) return;
-
-  const script = document.createElement('script');
-  script.defer = true;
-  script.src = 'https://umami.dengshu.ovh/script.js';
-  script.dataset.websiteId = websiteId;
-  document.head.appendChild(script);
-}
-
 // ============================================
 // Event Bindings
 // ============================================
@@ -1352,7 +1341,6 @@ function init() {
 
   // --- Theme ---
   initTheme(els.btnTheme);
-  initAnalytics();
 
   // 空闲时预热按需加载的大依赖、默认字体样式表与常驻预览 iframe 壳，
   // 首屏零阻塞，首次生成与复制也能明显提速。
